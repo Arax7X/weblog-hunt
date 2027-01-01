@@ -95,6 +95,8 @@ def main(argv=None):
     parser.add_argument("--threshold", type=int, default=10, help="failed logins before reporting (default 10)")
     parser.add_argument("--ignore", action="append", default=[], type=ipaddress.ip_network,
                         help="address or network to leave out, such as your own scanner (repeatable)")
+    parser.add_argument("--answered-only", action="store_true",
+                        help="only what got through, for a scheduled job that should stay quiet otherwise")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--version", action="version", version=__version__)
     args = parser.parse_args(argv)
@@ -113,6 +115,8 @@ def main(argv=None):
     except (OSError, EOFError) as error:
         print(f"weblog-hunt: {error}", file=sys.stderr)
         return 2
+    if args.answered_only:
+        found = [g for g in found if g["answered"]]
     if skipped:
         print(f"weblog-hunt: {skipped} line(s) were not in the common or combined format", file=sys.stderr)
     if args.json:
