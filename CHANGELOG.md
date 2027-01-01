@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `--addresses` prints the attacking addresses for a block list.
 - Finds attempts to make the server fetch its own cloud credentials.
 - `--answered-only` reports just the attempts that got an answer.
 - A login that succeeds after many failed ones is now marked as answered.

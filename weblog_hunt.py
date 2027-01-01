@@ -98,6 +98,8 @@ def main(argv=None):
                         help="address or network to leave out, such as your own scanner (repeatable)")
     parser.add_argument("--answered-only", action="store_true",
                         help="only what got through, for a scheduled job that should stay quiet otherwise")
+    parser.add_argument("--addresses", action="store_true",
+                        help="print only the source addresses, one per line, for a block list")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--version", action="version", version=__version__)
     args = parser.parse_args(argv)
@@ -120,7 +122,11 @@ def main(argv=None):
         found = [g for g in found if g["answered"]]
     if skipped:
         print(f"weblog-hunt: {skipped} line(s) were not in the common or combined format", file=sys.stderr)
-    if args.json:
+    if args.addresses:
+        # Only real addresses: a log can hold names that a firewall must not be fed.
+        for ip in dict.fromkeys(g["ip"] for g in found if is_address(g["ip"])):
+            print(ip)
+    elif args.json:
         print(json.dumps(found, indent=2))
     else:
         for g in found:
