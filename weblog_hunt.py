@@ -74,6 +74,10 @@ def scan(lines, threshold=10, ignore=()):
                     g = groups.setdefault((ip, "password-guessing"), {"ip": ip, "kind": "password-guessing",
                                                                       "count": 0, "answered": 0, "example": url[:200]})
                     g["count"] = failures[ip]
+        # A redirect after that many failures usually means one of the guesses worked.
+        elif (match["method"] == "POST" and status in (302, 303) and failures.get(ip, 0) >= threshold
+              and LOGIN.search(url)):
+            groups[(ip, "password-guessing")]["answered"] += 1
     found = sorted(groups.values(), key=lambda g: (-g["answered"], -g["count"], g["ip"], g["kind"]))
     return found, skipped
 
