@@ -12,7 +12,7 @@ license = "MIT"
 dependencies = []
 
 [project.scripts]
-weblog-hunt = "weblog_hunt:main"
+weblog-hunt = "weblog_hunt:run"
 
 [tool.setuptools]
 py-modules = ["weblog_hunt"]
