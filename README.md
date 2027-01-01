@@ -23,7 +23,7 @@ For a scheduled job, `--answered-only` exits with 1 only when something got an a
 
 ## What it does
 
-Reads common and combined log format, gzip too. Reports SQL injection, path traversal, script and command injection, probes for secret files, scanners and password guessing. `ANSWERED` means the server replied with success, so look at those first.
+Reads common and combined log format, gzip too. Reports SQL injection, path traversal, script and command injection, probes for secret files, requests for the cloud metadata address, Log4Shell, scanners and password guessing. A login that succeeds after many failed ones counts as answered, and `--ignore` leaves out your own addresses. `ANSWERED` means the server replied with success, so look at those first.
 
 ## Licence
 
