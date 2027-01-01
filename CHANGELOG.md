@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A damaged `.gz` log gives an error message instead of a traceback.
 - `--addresses` prints the attacking addresses for a block list.
 - Finds attempts to make the server fetch its own cloud credentials.
 - `--answered-only` reports just the attempts that got an answer.
