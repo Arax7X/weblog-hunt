@@ -19,6 +19,7 @@ URL_RULES = [
     ("script-injection", re.compile(r"(?i)<script\b|javascript:|\bon(error|load)\s*=")),
     ("command-injection", re.compile(r"(?i)[;|`]\s*(cat|wget|curl|id|uname|bash|sh)\b|\$\((cat|id|wget|curl)\b")),
     ("secret-probe", re.compile(r"(?i)/\.(env|git|aws|ssh)(/|$|\?|\.)|/(wp-config\.php|id_rsa|\.htpasswd)")),
+    ("cloud-metadata", re.compile(r"(?i)169\.254\.169\.254|metadata\.google\.internal")),
     ("log4shell", re.compile(r"(?i)\$\{(jndi|\$\{)")),
 ]
 SCANNERS = re.compile(r"(?i)\b(sqlmap|nikto|nmap|masscan|zgrab|nuclei|dirbuster|gobuster|wpscan)\b")
