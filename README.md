@@ -17,6 +17,8 @@ weblog-hunt /var/log/nginx/access.log*
 weblog-hunt examples/access.log --json
 ```
 
+For a scheduled job, `--answered-only` exits with 1 only when something got an answer.
+
 ## What it does
 
 Reads common and combined log format, gzip too. Reports SQL injection, path traversal, script and command injection, probes for secret files, scanners and password guessing. `ANSWERED` means the server replied with success, so look at those first.
