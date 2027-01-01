@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+import zlib
 from collections import defaultdict
 from urllib.parse import unquote_plus
 
@@ -115,7 +116,7 @@ def main(argv=None):
 
     try:
         found, skipped = scan(lines(), args.threshold, args.ignore)
-    except (OSError, EOFError) as error:
+    except (OSError, EOFError, zlib.error) as error:
         print(f"weblog-hunt: {error}", file=sys.stderr)
         return 2
     if args.answered_only:
