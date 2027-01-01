@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weblog-hunt"
+version = "0.1.0"
+description = "Find attack attempts in web server access logs, and show which ones got an answer"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+weblog-hunt = "weblog_hunt:main"
+
+[tool.setuptools]
+py-modules = ["weblog_hunt"]

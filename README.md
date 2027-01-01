@@ -1,0 +1,26 @@
+# weblog-hunt
+
+Find attack attempts in web server access logs, and show which ones got an answer.
+
+**Why:** Every public server gets attacked; what matters is which attempts were answered.
+
+## Install
+
+```sh
+pip install git+https://github.com/Arax7X/weblog-hunt
+```
+
+## Use
+
+```sh
+weblog-hunt /var/log/nginx/access.log*
+weblog-hunt examples/access.log --json
+```
+
+## What it does
+
+Reads common and combined log format, gzip too. Reports SQL injection, path traversal, script and command injection, probes for secret files, scanners and password guessing. `ANSWERED` means the server replied with success, so look at those first.
+
+## Licence
+
+MIT
