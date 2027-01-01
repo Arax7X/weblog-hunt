@@ -19,6 +19,8 @@ weblog-hunt examples/access.log --json
 
 For a scheduled job, `--answered-only` exits with 1 only when something got an answer.
 
+`--addresses` prints just the attacking addresses, to feed a block list. Check them before blocking: your own scanner or a shared office address can be among them.
+
 ## What it does
 
 Reads common and combined log format, gzip too. Reports SQL injection, path traversal, script and command injection, probes for secret files, scanners and password guessing. `ANSWERED` means the server replied with success, so look at those first.
