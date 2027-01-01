@@ -35,6 +35,11 @@ class HuntTest(unittest.TestCase):
     def test_unreadable_lines_are_counted(self):
         self.assertEqual(weblog_hunt.scan(["nonsense\n", "\n"])[1], 1)
 
+    def test_ignored_network(self):
+        net = weblog_hunt.ipaddress.ip_network("203.0.113.0/24")
+        self.assertEqual(kinds(line("/.env"), ignore=[net]), [])
+        self.assertEqual(kinds(line("/.env", ip="198.51.100.1"), ignore=[net]), ["secret-probe"])
+
 
 if __name__ == "__main__":
     unittest.main()

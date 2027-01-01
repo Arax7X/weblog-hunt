@@ -2,6 +2,7 @@
 """Find attack attempts in web server access logs, and show which ones got an answer."""
 import argparse
 import gzip
+import ipaddress
 import json
 import re
 import sys
@@ -23,12 +24,20 @@ SCANNERS = re.compile(r"(?i)\b(sqlmap|nikto|nmap|masscan|zgrab|nuclei|dirbuster|
 LOGIN = re.compile(r"(?i)/(login|signin|wp-login\.php|auth|session)\b")
 
 
+def is_address(text):
+    try:
+        ipaddress.ip_address(text)
+    except ValueError:
+        return False
+    return True
+
+
 def decode(url):
     # Attackers often encode twice to slip past filters.
     return unquote_plus(unquote_plus(url))
 
 
-def scan(lines, threshold=10):
+def scan(lines, threshold=10, ignore=()):
     """Return findings grouped by source address and kind, plus the count of unreadable lines."""
     groups = {}
     failures = defaultdict(int)
@@ -49,6 +58,8 @@ def scan(lines, threshold=10):
             continue
         ip, url, status = match["ip"], match["url"], int(match["status"])
         agent = match["agent"] or ""
+        if any(ipaddress.ip_address(ip) in net for net in ignore if is_address(ip)):
+            continue
         text = decode(url)
         for kind, pattern in URL_RULES:
             if pattern.search(text) or (kind == "log4shell" and pattern.search(agent)):
@@ -77,6 +88,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="weblog-hunt", description=__doc__)
     parser.add_argument("logs", nargs="+", help="access log files, .gz allowed, or - for stdin")
     parser.add_argument("--threshold", type=int, default=10, help="failed logins before reporting (default 10)")
+    parser.add_argument("--ignore", action="append", default=[], type=ipaddress.ip_network,
+                        help="address or network to leave out, such as your own scanner (repeatable)")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--version", action="version", version=__version__)
     args = parser.parse_args(argv)
@@ -91,7 +104,7 @@ def main(argv=None):
                     handle.close()
 
     try:
-        found, skipped = scan(lines(), args.threshold)
+        found, skipped = scan(lines(), args.threshold, args.ignore)
     except (OSError, EOFError) as error:
         print(f"weblog-hunt: {error}", file=sys.stderr)
         return 2

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `--ignore` leaves out your own addresses.
 ## 0.1.0
 
 - First version.
